@@ -26,7 +26,6 @@ jobs:
       contents: read
     with:
       version: ${{ inputs.version }}
-      versionFiles: package.json
     secrets:
       PM_PUBLISHER_PRIVATE_KEY: ${{ secrets.PM_PUBLISHER_PRIVATE_KEY }}
 
@@ -35,8 +34,6 @@ jobs:
     uses: platform-mesh/.github/.github/workflows/job-tag-version.yml@1dc649e8143612bd65439b0e556c02ace1c33f61 # zizmor: ignore[stale-action-refs]
     permissions:
       contents: read
-    with:
-      versionFiles: package.json
 
   build:
     needs: [version]
